@@ -27,7 +27,7 @@ export default async function DealsPage({
         .select("*, company:companies(id, name), contact:contacts(id, first_name, last_name)")
         .order("created_at", { ascending: false }),
       supabase.from("companies").select("id, name").order("name"),
-      supabase.from("contacts").select("id, first_name", { last_name: true }).order("first_name"),
+      supabase.from("contacts").select("id, first_name, last_name").order("first_name"),
     ]);
 
   const normalized: DealRow[] = (deals ?? []).map((d) => ({
@@ -98,19 +98,14 @@ export default async function DealsPage({
                   </span>
                 </div>
                 <div className="flex flex-col gap-3">
-                  {stageDeals.map((deal) => (
+                  {stageDeals.map((d) => (
                     <DealCard
-                      key={deal.id}
-                      deal={deal}
+                      key={d.id}
+                      deal={d}
                       companies={companies ?? []}
                       contacts={contacts ?? []}
                     />
                   ))}
-                  {!stageDeals.length && (
-                    <p className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">
-                      No deals in this stage.
-                    </p>
-                  )}
                 </div>
               </div>
             );
