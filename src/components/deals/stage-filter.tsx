@@ -14,6 +14,13 @@ import type { DealStage } from "@/lib/supabase/types";
 
 const ALL = "all";
 
+const STAGE_ITEMS: Record<string, string> = {
+  [ALL]: "All stages",
+  ...Object.fromEntries(
+    DEAL_STAGES.map((stage) => [stage, STAGE_LABELS[stage]]),
+  ),
+};
+
 export function StageFilter() {
   const router = useRouter();
   const pathname = usePathname();
@@ -36,7 +43,11 @@ export function StageFilter() {
   }
 
   return (
-    <Select value={current} onValueChange={handleChange}>
+    <Select
+      value={current}
+      onValueChange={handleChange}
+      items={STAGE_ITEMS}
+    >
       <SelectTrigger aria-label="Filter by stage">
         <SelectValue />
       </SelectTrigger>
